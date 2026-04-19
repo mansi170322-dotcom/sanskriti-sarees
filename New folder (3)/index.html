@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sanskriti Threads - Online Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#9d91a9;
+}
+
+/* Navbar */
+
+nav{
+background: #7a485d;
+color: #211515;
+display:flex;
+justify-content: space-between;
+align-items:center;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+nav h1:hover {
+  color: #D4AF37;
+}}
+
+
+nav input{
+padding:6px;
+width:100%;
+max-width: 300px;
+border-radius:5px;
+border: 1px solid #0d1401;
+}
+
+.cart{
+background-color: #FADCD9;
+color:#d9b7f0;
+height: 20px;
+width: 60px;
+padding:5px 10px;
+border-radius:5px;
+cursor:pointer;
+ align-self:flex-end;
+}
+
+/* Hero */
+.hero{
+height:300px;
+display:flex;
+text-align: center;
+padding: 10px;
+justify-content:center;
+background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("bg.jpg");
+font size:50x;
+text size:50px;
+font-weight:bold;
+color:white;
+text-shadow:2px 2px 8px rgba(0,0,0,0.5);
+align-items:center;
+}
+
+/* Section */
+section{
+padding:30px;
+max-width:1100px;
+margin:auto;
+}
+
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Categories */
+.categories{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+transition: 0.3s;
+transform: scale(1.05);
+.categories:hover {
+  transform: scale(1.05);
+}
+}
+
+.cat{
+background:white;
+padding:15px;
+margin:10px;
+border-radius:10px;
+text-align:center;
+width: 50px;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Products */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 3px 10px rgba(195, 92, 92, 0.1);
+.card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
+.card {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:contain;
+border-radius:8px;
+}
+
+.price{
+color:#6a1b9a;
+font-weight:bold;
+}
+
+button{
+background:#6a1b9a;
+color:white;
+border:none;
+padding:8px 12px;
+margin-top:8px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.card{
+  position: relative;
+}
+
+.heart{
+  position:absolute;
+  top:10px;
+  right:10px;
+  font-size:22px;
+  cursor:pointer;
+  color:black;
+  transition:0.3s;
+}
+
+.heart:hover{
+  transform: scale(1.2);
+}
+
+.heart.active{
+  color:red;
+}
+ 
+button:hover{
+background:#4a148c;
+}
+
+/* Offers */
+.offer{
+background:#ffe4ec;
+padding:20px;
+text-align:center;
+border-radius:10px;
+}
+
+/* Reviews */
+.review{
+background:white;
+padding:20px;
+margin:10px;
+border-left:5px solid #6a1b9a;
+}
+
+/* Newsletter */
+.news{
+text-align:center;
+}
+
+.badge{
+  position:absolute;
+  background:red;
+  color:white;
+  padding:5px;
+  top:10px;
+  left:10px;
+}
+
+.news input{
+padding:8px;
+width:250px;
+}
+.rating span{
+  font-size:20px;
+  cursor:pointer;
+  color:gray;
+}
+
+.rating .active{
+  color:gold;
+}
+
+
+/* Footer */
+footer{
+background:#6a1b9a;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+
+
+</style>
+</head>
+
+<body>
+<nav>
+<b><h1>SANSKRITI SAREES</h1></b>
+<input type="text" placeholder="Search sarees...">
+<div class="cart">
+  <img src="picture1.png" width="15">
+  <span id="count">0</span>
+  
+  <div class="wishlist">
+  ❤️ <span id="wishCount">0</span>
+</div>
+
+</div>
+</nav>
+
+<div class="hero">
+New Saree Collection 2026
+</div>
+
+<section>
+<h2>Categories</h2>
+<div class="categories">
+<div class="cat">Silk Sarees</div>
+<div class="cat">Cotton Sarees</div>
+<div class="cat">Bridal Wear</div>
+<div class="cat">Designer Sarees</div>
+<div class="cat">party wear Sarees</div>
+<div class="cat">festive Sarees</div>
+</div>
+</section>
+
+<section>
+<h2>Featured Products</h2>
+
+<div class="products">
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic2.jpeg">
+<h3> PARTY WEAR </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic1.jpeg">
+<h3> SILK </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+ <div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic3.jpeg">
+<h3>CHIFFON </h3>
+<p class="price">₹3,999</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic4.jpeg">
+<h3>CHIFFON</h3>
+<p class="price">₹2,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic10.jpeg">
+<h3> SILK </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic11.jpeg">
+<h3> BRIDAL </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic12.jpeg">
+<h3> SILK </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic9.jpeg">
+<h3> COTTON </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic5.jpeg">
+<h3> CHIFFON </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic6.jpeg">
+<h3> BRIDAL </h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic7.jpeg">
+<h3> PARTY WEAR</h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="toggleWishlist(this)">♡</div>
+<img src="pic8.jpeg">
+<h3> DESIGNER</h3>
+<p class="price">₹1,499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+</div>
+
+<B><h2>
+<p>🚚 Free Delivery</p>
+<p>🔄 Easy Returns</p>
+<p>💯 Original Guarantee</p> </h2></B>
+
+</div>
+</section>
+
+<h2>Special Offer</h2>
+<div class="offer">
+Flat 20% OFF on Bridal Collection 🎉
+</div>
+</section>
+
+<section>
+
+    <div class="rating">
+  <span onclick="rate(this,1)">★</span>
+  <span onclick="rate(this,2)">★</span>
+  <span onclick="rate(this,3)">★</span>
+  <span onclick="rate(this,4)">★</span>
+  <span onclick="rate(this,5)">★</span>
+</div>
+
+<h2>Customer Reviews</h2>
+
+<div class="review">
+⭐⭐⭐⭐⭐ Amazing quality sarees! – Aditi
+</div>
+
+<div class="review">
+⭐⭐⭐⭐ Great service and delivery – Meera
+</div>
+
+</section>
+
+<section class="news">
+<h2>Subscribe</h2>
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+</section>
+
+<footer>
+© 2026 Sanskriti Threads | All Rights Reserved
+</footer>
+
+
+<div class="cart">
+  <img src="picture1.png" width="45">
+  <span id="count">0</span>
+</div>
+
+<button onclick="addCart()">Add to Cart</button>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
+
+<script>
+let wishCount = 0;
+
+function toggleWishlist(el){
+  el.classList.toggle("active");
+
+  if(el.classList.contains("active")){
+    el.innerHTML = "❤️";
+    wishCount++;
+  } else {
+    el.innerHTML = "♡";
+    wishCount--;
+  }
+
+  document.getElementById("wishCount").innerText = wishCount;
+}
+
+let search = document.querySelector("input");
+
+search.addEventListener("keyup", function(){
+  // filter products
+});
+
+
+
+function filterCategory(cat){
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    if(cat === "all" || card.dataset.category === cat){
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+function rate(el, num){
+  let stars = el.parentElement.children;
+
+  for(let i=0;i<stars.length;i++){
+    stars[i].classList.remove("active");
+  }
+
+  for(let i=0;i<num;i++){
+    stars[i].classList.add("active");
+  }
+}
+</script>
+<script>
+let cart = [];
+
+function addCart(btn){
+  let card = btn.parentElement;
+
+  let name = card.dataset.name;
+  let price = parseInt(card.dataset.price);
+
+  cart.push({name, price});
+
+  updateCart();
+}
+
+function updateCart(){
+  let count = cart.length;
+  document.getElementById("count").innerText = count;
+
+  let total = 0;
+  cart.forEach(item => total += item.price);
+
+  console.log("Cart:", cart);
+  console.log("Total:", total);
+}
+</script>
+<script>
+let search = document.getElementById("searchInput");
+
+search.addEventListener("keyup", function(){
+  let value = search.value.toLowerCase();
+
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let name = card.dataset.name.toLowerCase();
+
+    if(name.includes(value)){
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+});
+</script>
